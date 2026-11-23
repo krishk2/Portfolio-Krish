@@ -70,21 +70,26 @@ export default function About() {
 
             <div ref={bioRef}>
               <p className={styles.text} style={{ opacity: 0 }}>
-                I'm a final-year Computer Science student at RGUKT RK Valley with a passion
-                for multi-agent AI architectures and LLM optimization. I've shipped production-grade
-                AI systems at Siemens, Infosys, and Glassdata, and won top prizes at pan-India hackathons
-                including Convolve 4.0 Pan-IIT.
+                I'm a final-year Computer Science student at RGUKT RK Valley who builds agentic AI
+                systems: voice agents, multi-agent pipelines and retrieval. I've built AI systems during
+                internships at Glassdata, Siemens and Infosys Springboard, and won 1st place among 8,000+ participants
+                at the Convolve 4.0 Pan-IIT Hackathon.
               </p>
               <p className={styles.text} style={{ opacity: 0 }}>
-                My focus is on building agentic pipelines that are fast, reliable, and explainable.
+                I care about agents that are fast, hold up under hostile input, and can explain
+                their answers.
               </p>
             </div>
 
             <div ref={eduRef} className={styles.eduCard} style={{ opacity: 0 }}>
               <span className={styles.eduLabel}>Education</span>
-              <p className={styles.eduTitle}>{education.university}</p>
-              <p className={styles.eduSub}>{education.degree} · GPA {education.gpa}</p>
-              <p className={styles.eduDuration}>{education.duration}</p>
+              {education.map((item, i) => (
+                <div key={item.title} style={i > 0 ? { marginTop: 16 } : undefined}>
+                  <p className={styles.eduTitle}>{item.title}</p>
+                  <p className={styles.eduSub}>{item.detail}</p>
+                  <p className={styles.eduDuration}>{item.duration}</p>
+                </div>
+              ))}
             </div>
           </div>
 

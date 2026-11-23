@@ -1,21 +1,17 @@
 // src/components/Contact.jsx
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import { animate } from 'animejs';
 import { personal } from '../data/content';
 import { useAnimeOnView } from '../hooks/useAnimeOnView';
 import styles from './Contact.module.css';
 
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID;
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
-
-  // Admin DB Modal state
-  const [showDbModal, setShowDbModal] = useState(false);
-  const [dbContacts, setDbContacts] = useState([]);
-  const [dbCount, setDbCount] = useState(0);
-  const [isLoadingDb, setIsLoadingDb] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'fallback' | null
 
   const titleRef = useAnimeOnView((el) =>
     animate(el, { opacity: [0, 1], translateY: [15, 0], duration: 500, ease: 'out(3)' })
@@ -33,46 +29,6 @@ export default function Contact() {
     animate(el, { opacity: [0, 1], duration: 500, ease: 'out(3)' })
   );
 
-  // Fetch count on mount
-  const fetchContacts = useCallback(async () => {
-    setIsLoadingDb(true);
-    try {
-      const res = await fetch('/api/contacts');
-      if (res.ok) {
-        const data = await res.json();
-        setDbContacts(data.contacts || []);
-        setDbCount(data.count || 0);
-        try {
-          localStorage.setItem('portfolio_contacts', JSON.stringify(data.contacts || []));
-        } catch {}
-      } else {
-        // Fallback to localStorage if 404 or backend not attached
-        const cached = localStorage.getItem('portfolio_contacts');
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          setDbContacts(parsed);
-          setDbCount(parsed.length);
-        }
-      }
-    } catch {
-      // Backend not running in static preview
-      try {
-        const cached = localStorage.getItem('portfolio_contacts');
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          setDbContacts(parsed);
-          setDbCount(parsed.length);
-        }
-      } catch {}
-    } finally {
-      setIsLoadingDb(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchContacts();
-  }, [fetchContacts]);
-
   // Click-to-copy email without a separate button
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personal.email);
@@ -80,7 +36,9 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  // Submit Quick Note to backend database
+  // Sends through Formspree when VITE_FORMSPREE_ID is set at build time
+  // (create a free form at formspree.io; it emails each submission to you).
+  // Without it, or if the request fails, opens the visitor's email app instead.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formState.email.trim() || !formState.message.trim() || isSubmitting) return;
@@ -89,22 +47,23 @@ export default function Contact() {
     setSubmitStatus(null);
 
     try {
-      const res = await fetch('/api/contact', {
+      if (!FORMSPREE_ID) throw new Error('No form endpoint configured');
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: formState.name.trim(),
           email: formState.email.trim(),
           message: formState.message.trim(),
+          _subject: `Portfolio inquiry from ${formState.name.trim() || 'a visitor'}`,
         }),
       });
 
       if (res.ok) {
         setSubmitStatus('success');
         setFormState({ name: '', email: '', message: '' });
-        fetchContacts();
       } else {
-        throw new Error('Failed to save to database');
+        throw new Error('Form service rejected the submission');
       }
     } catch {
       // Fallback: mailto
@@ -119,20 +78,6 @@ export default function Contact() {
     } finally {
       setIsSubmitting(false);
       setTimeout(() => setSubmitStatus(null), 8000);
-    }
-  };
-
-  const handleDeleteContact = async (id) => {
-    try {
-      const res = await fetch(`/api/contact?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      });
-      if (res.ok) {
-        setDbContacts((prev) => prev.filter((c) => c.id !== id));
-        setDbCount((prev) => Math.max(0, prev - 1));
-      }
-    } catch (err) {
-      console.error('Failed to delete contact:', err);
     }
   };
 
@@ -259,20 +204,11 @@ export default function Contact() {
               <div className={styles.formHeader}>
                 <div className={styles.formTitleRow}>
                   <h3 className={styles.formTitle}>Send a Quick Note</h3>
-                  <button
-                    type="button"
-                    className={styles.viewDbBtn}
-                    onClick={() => {
-                      fetchContacts();
-                      setShowDbModal(true);
-                    }}
-                    title="View stored contact submissions in database"
-                  >
-                    ⛁ Submissions DB ({dbCount})
-                  </button>
                 </div>
                 <p className={styles.formDesc}>
-                  Submissions are saved directly to the database.
+                  {FORMSPREE_ID
+                    ? 'Goes straight to my inbox. I usually reply within a day.'
+                    : 'Opens your email app with your message ready to send.'}
                 </p>
               </div>
 
@@ -326,12 +262,12 @@ export default function Contact() {
                   disabled={isSubmitting}
                   className={styles.submitBtn}
                 >
-                  {isSubmitting ? 'Saving to Database...' : 'Send Message →'}
+                  {isSubmitting ? 'Sending...' : 'Send Message →'}
                 </button>
 
                 {submitStatus === 'success' && (
                   <p className={styles.formSuccess}>
-                    ✓ Message received and stored in database! I'll get back to you shortly.
+                    ✓ Message sent. I'll get back to you shortly.
                   </p>
                 )}
                 {submitStatus === 'fallback' && (
@@ -343,88 +279,6 @@ export default function Contact() {
             </div>
           </div>
         </div>
-
-        {/* Database Viewer Modal */}
-        {showDbModal && (
-          <div
-            className={styles.modalOverlay}
-            onClick={() => setShowDbModal(false)}
-            aria-label="Close database modal"
-          >
-            <div
-              className={styles.modalContent}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className={styles.modalHeader}>
-                <div>
-                  <h4 className={styles.modalTitle}>// Contact Database</h4>
-                  <p className={styles.modalSub}>
-                    {dbCount} {dbCount === 1 ? 'submission' : 'submissions'} stored in <code className={styles.code}>data/contacts.json</code>
-                  </p>
-                </div>
-                <div className={styles.modalHeaderActions}>
-                  <button
-                    className={styles.refreshBtn}
-                    onClick={fetchContacts}
-                    disabled={isLoadingDb}
-                  >
-                    {isLoadingDb ? 'Loading...' : '↻ Refresh'}
-                  </button>
-                  <button
-                    className={styles.closeBtn}
-                    onClick={() => setShowDbModal(false)}
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.modalBody}>
-                {dbContacts.length === 0 ? (
-                  <div className={styles.emptyState}>
-                    <p className={styles.emptyTitle}>No Submissions Yet</p>
-                    <p className={styles.emptyDesc}>
-                      Messages sent through the Quick Note form will be saved and visible here.
-                    </p>
-                  </div>
-                ) : (
-                  <div className={styles.submissionsList}>
-                    {dbContacts.map((item) => (
-                      <div key={item.id} className={styles.submissionCard}>
-                        <div className={styles.subCardTop}>
-                          <div>
-                            <span className={styles.subName}>
-                              {item.name || 'Anonymous Visitor'}
-                            </span>
-                            <a
-                              href={`mailto:${item.email}`}
-                              className={styles.subEmail}
-                            >
-                              {item.email} ↗
-                            </a>
-                          </div>
-                          <div className={styles.subMeta}>
-                            <span className={styles.subDate}>
-                              {new Date(item.createdAt).toLocaleString()}
-                            </span>
-                            <button
-                              className={styles.deleteBtn}
-                              onClick={() => handleDeleteContact(item.id)}
-                              title="Delete submission"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        </div>
-                        <p className={styles.subMessage}>{item.message}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Clean Minimal Footer */}
         <div className={styles.footer} ref={footerRef} style={{ opacity: 0 }}>

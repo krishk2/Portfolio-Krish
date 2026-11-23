@@ -94,14 +94,25 @@ export default function Navbar({ onReplayIntro }) {
               </button>
             </li>
           ))}
+          <li>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.bootBtn}
+              title="Open resume (PDF)"
+            >
+              Resume ↗
+            </a>
+          </li>
           {onReplayIntro && (
             <li>
               <button
                 onClick={onReplayIntro}
-                className={styles.bootBtn}
-                title="Replay PC startup intro"
+                className={styles.link}
+                title="Replay the startup intro"
               >
-                <span className={styles.bootDot}>●</span> Boot
+                <span className={styles.bootDot}>●</span> Replay intro
               </button>
             </li>
           )}
@@ -125,6 +136,15 @@ export default function Navbar({ onReplayIntro }) {
               {link}
             </button>
           ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.mobileLink}
+            onClick={() => setMenuOpen(false)}
+          >
+            resume ↗
+          </a>
           {onReplayIntro && (
             <button
               className={styles.mobileBootBtn}

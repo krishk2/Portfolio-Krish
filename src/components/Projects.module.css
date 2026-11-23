@@ -553,3 +553,121 @@
     background: rgba(255, 255, 255, 0.03);
   }
 }
+
+/* Link contrast: was #777 on black (too dim) */
+.linkAction {
+  color: #a3a39e;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ── More projects: compact grid ── */
+.moreHeading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a3a39e;
+  margin: 56px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.moreHeading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #1c1c1c;
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.moreCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #1f1f1f;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0b0c0f 0%, #060607 100%);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.moreCard:hover {
+  border-color: #3a3a3a;
+  transform: translateY(-2px);
+}
+
+.moreTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.moreTitle {
+  margin: 0;
+}
+
+.moreTitle button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #F4F4F0;
+  text-align: left;
+}
+
+.moreTitle button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.moreSummary {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a8a8a2;
+  margin: 0;
+  flex: 1;
+}
+
+.moreTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.moreTags .pillTag {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+.moreLinks {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .moreGrid {
+    grid-template-columns: 1fr;
+  }
+  .moreHeading {
+    margin-top: 40px;
+  }
+}

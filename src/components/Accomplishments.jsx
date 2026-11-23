@@ -277,7 +277,7 @@ export default function Accomplishments() {
               <h3 className={styles.subheading}>Certifications</h3>
             </div>
             <span className={styles.certCount}>
-              {certifications.length} Verified Credentials
+              {certifications.length} Credentials
             </span>
           </div>
 

@@ -1,5 +1,6 @@
 // src/data/content.js
-// Central data store – update this to change all site content
+// Central data store – update this to change all site content.
+// Keep claims in sync with the resume: every number here should be something you can show.
 
 // Achievement images imported directly from src/assets so Vite bundles and resolves them across all deployment platforms
 import convolveImg from '../assets/achievements/convolve.png';
@@ -11,44 +12,50 @@ import paytmImg from '../assets/achievements/paytm.jpg';
 import certHuggingFace from '../assets/certifications/huggingface_agents.png';
 import certOracle from '../assets/certifications/oracle_foundations.png';
 import certInfosys from '../assets/certifications/infosys_deep_learning.png';
-import certKaggle from '../assets/certifications/kaggle_intro_ml.png';
-import certFreeCodeCamp from '../assets/certifications/freecodecamp_data_analysis.png';
-import certEdx from '../assets/certifications/edx_java_oop.png';
 
 export const personal = {
   name: "Krishna Koushik Padigala",
-  tagline: "Multi-Agent Systems · LLM Applications · Computer Vision",
+  tagline: "Multi-Agent Systems · LLM Applications · Voice AI",
+  pitch: "I build agentic AI systems: voice agents, multi-agent pipelines, and retrieval that holds up outside the demo.",
+  proof: "1st of 8,000+ · Convolve 4.0 Pan-IIT",
   email: "koushikpadigala2@gmail.com",
   linkedin: "https://www.linkedin.com/in/krishna-koushik-padigala-691728305/",
   github: "https://github.com/krishk2",
+  resume: "/resume.pdf",
 };
 
-export const education = {
-  university: "Rajiv Gandhi University of Knowledge Technologies, RK Valley",
-  degree: "B.Tech in Computer Science and Engineering",
-  duration: "Aug 2023 – April 2027",
-  gpa: "8.81",
-};
+export const education = [
+  {
+    title: "Rajiv Gandhi University of Knowledge Technologies, RK Valley",
+    detail: "B.Tech in Computer Science and Engineering · GPA 8.81",
+    duration: "Aug 2023 – Apr 2027",
+  },
+  {
+    title: "Siemens Professional Education",
+    detail: "Scholar, 4-year Mechatronics training · SMSCP Level-1 Certified · Communication and soft-skills workshops",
+    duration: "2023 – 2027",
+  },
+];
 
 export const experience = [
   {
     company: "Glassdata",
     location: "Hyderabad",
     role: "Agentic AI Intern",
-    duration: "Jul 2026 – Oct 2026",
+    duration: "Jul 2026 – Nov 2026",
     bullets: [
-      "Shipped an end-to-end self-hosted WebSocket-based speech pipeline with sub-2s round-trip latency.",
-      "Drove the R & D of a fine-grained intent classification system using contrastive Siamese models, while eliminating dependency on cloud LLMs.",
+      "Shipped an end-to-end self-hosted WebSocket speech pipeline with sub-2s round-trip latency.",
+      "Led R&D on intent classification with contrastive Siamese models, replacing cloud LLMs.",
     ],
   },
   {
-    company: "Siemens Technical Services Pvt. Ltd.",
+    company: "Siemens Technical Services",
     location: "Bangalore",
     role: "Technical Intern",
     duration: "May 2026 – Jul 2026",
     bullets: [
-      "Prototyped a Neo4j graph database model to visualize real-time Bangalore traffic pulse, mapping road-node relationships and congestion propagation across 200+ intersections in the pilot zone.",
-      "Designed a node-centrality metric to rank bottleneck junctions, reducing simulated signal-response latency by ~30% in proof-of-concept evaluations against flat-table approaches.",
+      "Prototyped a Neo4j graph model of Bangalore traffic across 10 major junctions, mapping road links and congestion propagation, with a node-centrality metric to rank bottlenecks.",
+      "Contributed early research on an AI agent that generates graph models of road networks.",
     ],
   },
   {
@@ -57,29 +64,32 @@ export const experience = [
     role: "AI Intern",
     duration: "Nov 2025 – Jan 2026",
     bullets: [
-      "Worked on an end-to-end NLP pipeline for enterprise IT support email classification and priority assignment using Python, PyTorch, and Hugging Face.",
-      "Achieved 94% classification accuracy and 0.93 weighted F1-score with sub-50ms CPU inference using a fine-tuned DistilBERT model.",
+      "Built an email triage pipeline sorting IT support emails into 4 categories and 3 priorities with TF-IDF and logistic regression ensembles over subject and body, deployed on Streamlit.",
+      "Reached 0.90 accuracy and 0.90 weighted F1 on 1,092 held-out emails, ~6ms on CPU.",
     ],
   },
 ];
 
+// `featured: true` projects get the full showcase card; the rest go in the compact grid.
 export const projects = [
   {
     id: "masthishq",
+    featured: true,
     year: "2026",
     title: "Masthishq",
     subtitle: "AI Memory Assistant · Convolve 4.0 Winner",
     summary:
-      "Multimodal AI agent designed as an external cognitive memory for Alzheimer's & Dementia patients using FaceNet, YOLOv8, Qdrant vector retrieval, and Groq-hosted Llama-3.",
+      "Multimodal memory aid for Alzheimer's and dementia patients: recognises faces and objects, recalls the memories attached to them, and answers questions grounded in those memories.",
     description:
-      "Multimodal AI agent designed as an external cognitive memory for Alzheimer's & Dementia patients. Integrates FaceNet and YOLOv8 for face and object recognition, Qdrant vector database for episodic memory retrieval, and Groq-hosted Llama-3 with Whisper for real-time contextual voice conversations. Built by Team Twilight and awarded 1st Place at Convolve 4.0 Pan-IIT Hackathon.",
+      "Multimodal memory aid for Alzheimer's and dementia patients. FaceNet and YOLOv8 embeddings are indexed in Qdrant, hybrid retrieval grounds the LLM's answers, and speech and vision models run directly in the browser. Built by Team Twilight; 1st place at Convolve 4.0 Pan-IIT.",
     extendedDescription:
-      "Masthishq (meaning 'Brain') is a real-time multimodal assistive agent designed to act as an external cognitive prosthesis for Alzheimer's and Dementia patients. It integrates computer vision (FaceNet for face identification and YOLOv8 for familiar object recognition) with semantic vector recall via Qdrant. Context-aware voice interactions are processed in real-time through Groq-hosted Llama-3 and OpenAI Whisper, providing instantaneous, empathetic memory prompts without cognitive friction. Built by Team Twilight and awarded 1st Place at the Convolve 4.0 Pan-IIT Hackathon among 8,000+ competing teams.",
+      "Masthishq (meaning 'Brain') acts as an external memory for Alzheimer's and dementia patients. A camera feed is matched against enrolled people and objects using FaceNet face embeddings and YOLOv8 detections stored in Qdrant. Questions such as \"who is this?\" or \"where does he live?\" are answered by an LLM grounded in the patient's own memories, retrieved with hybrid search: dense vectors and BM25 fused with Reciprocal Rank Fusion. Speech-to-text, voice activity detection and image captioning run in the browser via ONNX, and caregivers get a dashboard with login, push-notification reminders and memory quizzes. Built by Team Twilight and awarded 1st place at the Convolve 4.0 Pan-IIT Hackathon.",
     highlights: [
-      "Sub-2s voice query response latency powered by Groq LPU inference",
-      "95%+ face recognition accuracy using 512-dimensional FaceNet embeddings",
-      "Episodic memory recall via Qdrant vector search with temporal relevance scoring",
-      "Awarded 1st Place at Convolve 4.0 Pan-IIT Hackathon (8,000+ teams)",
+      "Face and object recall with FaceNet and YOLOv8 embeddings indexed in Qdrant",
+      "Hybrid retrieval: dense vectors and BM25 fused with Reciprocal Rank Fusion",
+      "In-browser speech and vision: Whisper, Silero VAD and Florence-2 via ONNX",
+      "Caregiver dashboard with JWT auth, push reminders and memory quizzes",
+      "1st place at Convolve 4.0 Pan-IIT Hackathon (8,000+ participants)",
     ],
     achievementImages: [
       {
@@ -93,8 +103,9 @@ export const projects = [
         caption: "Ray-Ban Meta Wayfarer Smart Glasses won as 1st Place Prize for Masthishq",
       },
     ],
-    tags: ["FastAPI", "React", "Qdrant", "Llama-3", "Groq", "YOLOv8", "FaceNet"],
-    github: "https://github.com/krishk2/Masthishq",
+    tags: ["FastAPI", "React", "Qdrant", "Hybrid RAG", "FaceNet", "YOLOv8", "ONNX", "Groq"],
+    github: "https://huggingface.co/spaces/Krishnakkp/masthishq",
+    sourceLabel: "HF Space",
     video: "https://drive.google.com/file/d/1mq36FTSPY35Hbm681oE8DaL3NUPv87A6/preview",
     demo: "https://drive.google.com/file/d/1mq36FTSPY35Hbm681oE8DaL3NUPv87A6/view?usp=sharing",
     driveFolder: "https://drive.google.com/drive/u/4/folders/1MO1aNhguOguY9YpZB4rRInw50-J_40JM",
@@ -102,158 +113,154 @@ export const projects = [
     badge: "1st Place Convolve 4.0",
   },
   {
-    id: "meeting-prep",
+    id: "callmate",
+    featured: true,
     year: "2026",
-    title: "Meeting Prep Agent",
-    subtitle: "Autonomous Sales Memory & Executive Briefing",
+    title: "CallMate",
+    subtitle: "Real-Time AI Phone Agent",
     summary:
-      "Autonomous sales intelligence agent generating contextual pre-meeting briefs, real-time sentiment extraction, and post-call email drafting with continuous learning.",
+      "Voice agent that answers your forwarded calls, works out why the caller is calling, ranks the call by priority, and sends you a summary.",
     description:
-      "Autonomous sales intelligence agent built for the Hindsight Hackathon. Formulates contextual pre-meeting briefs from prior interactions, conducts post-call sentiment and action-item extraction with Groq LLM, drafts follow-up emails in Gmail, and continuously adapts to rep preferences through Hindsight's memory learning loop.",
+      "Real-time voice agent that answers forwarded calls in the owner's style, triages them, and sends a summary. A streaming telephony pipeline talks to a separate reasoning service over WebSockets; deployed on Render.",
     extendedDescription:
-      "An autonomous sales enablement agent built for the Hindsight Hackathon. The system monitors sales reps' calendars, aggregates historical correspondence and previous CRM touchpoints, and synthesizes executive pre-meeting briefs before scheduled calls. Following meetings, it performs automated transcription sentiment analysis, action-item categorization using Groq LLM, and drafts personalized follow-up emails in Gmail while continuously adapting to rep communication preferences through Hindsight's bi-directional memory learning loop.",
+      "CallMate answers calls you forward to it. Audio streams from Twilio into Deepgram for speech-to-text, an LLM decides what to say, and ElevenLabs speaks the reply, with barge-in detection so callers can interrupt naturally. The telephony pipeline and the reasoning service are separate deployments that talk over a versioned WebSocket contract, and the pipeline degrades gracefully when the reasoning service is cold-starting. Each call gets a hybrid priority score (relationship weight, a Redis repeat-call window, LLM-judged urgency and a spam penalty) and long-term caller memory lives in pgvector. Prompt-injection guardrails and red-team evals such as bank OTP-scam calls test how the agent behaves under hostile input.",
     highlights: [
-      "Autonomous pre-call briefing synthesized from multi-channel history",
-      "Automated action-item extraction & one-click Gmail drafting",
-      "Hindsight memory loop continuously learning rep writing style",
-      "Built for Hindsight Hackathon with FastAPI, Groq LLM, and React",
+      "Streaming voice pipeline: Twilio, Deepgram STT, LLM, ElevenLabs TTS, with barge-in",
+      "Telephony and reasoning split into two services over a versioned WebSocket contract",
+      "Hybrid call priority: relationship, Redis repeat-call window, LLM urgency, spam penalty",
+      "pgvector caller memory, prompt-injection guardrails and red-team evals (bank OTP scams)",
     ],
-    tags: ["FastAPI", "React", "Hindsight", "Groq LLM", "Gmail API", "Google Calendar"],
-    github: "https://github.com/Pasalavijay799/meeting-prep-agent",
-    video: "https://drive.google.com/file/d/1sXt4R2UMOnmO0yUck7cl9stCuMtTe2Mk/preview",
-    demo: "https://drive.google.com/file/d/1sXt4R2UMOnmO0yUck7cl9stCuMtTe2Mk/view?usp=drive_link",
+    tags: ["Python", "FastAPI", "Twilio", "Deepgram", "WebSockets", "Redis", "pgvector", "Render"],
+    github: "https://github.com/krishk2/CallMate",
     live: null,
-    badge: "Hindsight Hackathon",
+    badge: "Voice AI Agent",
   },
   {
-    id: "finagentx",
+    id: "veritas",
+    featured: true,
     year: "2026",
-    title: "FinAgentX",
-    subtitle: "AI-Powered Remote Banking System",
+    title: "Veritas.AI",
+    subtitle: "Multi-Agent Fact-Checking System",
     summary:
-      "4-agent banking workflow automating loan application, data collection, financial verification, underwriting, and risk approval workflows.",
+      "Multimodal misinformation and deepfake verification engine: a LangGraph pipeline that investigates a claim along four tracks in parallel and returns a cited verdict.",
     description:
-      "4-agent banking workflow automating loan application, data collection, financial verification, underwriting, and risk approval workflows.",
+      "Multimodal misinformation and deepfake verification engine. A LangGraph pipeline short-circuits claims it has already seen and fans new ones out to four parallel investigation tracks, fused by judge agents into a cited verdict.",
     extendedDescription:
-      "FinAgentX is an autonomous multi-agent financial workflow platform designed to automate loan origination and risk assessment. Built with CrewAI, Python, and Node.js WebSockets, four specialized AI agents collaborate sequentially and in parallel: Data Collection Agent extracts applicant metadata; Financial Verification Agent audits bank statements and credit scores; Underwriting Agent assesses debt-to-income and solvency thresholds; and Risk Approval Agent generates formal compliance audit reports with full explainability.",
+      "Veritas.AI checks a claim, image or video. A dedup router returns cached verdicts for claims it has seen before; new claims fan out to four parallel tracks: web retrieval, source-credibility scoring, image forensics (error-level analysis, EXIF and reverse image search) and video keyframe analysis. Evidence and judge agents fuse the results into a verdict with citations. Each agent is routed to the best available LLM across Groq, NVIDIA NIM, Cloudflare and Gemini, with automatic fallback when a provider is down. Verdicts are stored in Postgres and a Neo4j provenance graph, and surfaced through a Next.js dashboard and a Chrome extension.",
     highlights: [
-      "4 specialized CrewAI agents with clear operational role separation",
-      "Real-time WebSocket streaming of agent deliberation and decision logs",
-      "Automated KYC, financial statement verification, and solvency checks",
-      "Explainable compliance scoring with audit-ready approval reports",
+      "LangGraph pipeline with a dedup router and 4 parallel investigation tracks",
+      "Image forensics (ELA, EXIF, reverse image search) and video keyframe analysis",
+      "Per-agent LLM routing across Groq, NVIDIA NIM, Cloudflare and Gemini with fallback",
+      "Verdicts stored in Postgres and a Neo4j provenance graph; Next.js dashboard + Chrome extension",
     ],
-    tags: ["CrewAI", "Node.js", "WebSockets", "Python", "Multi-Agent"],
-    github: "https://github.com/krishk2/FinAgentX/tree/main",
-    video: "https://drive.google.com/file/d/1aWEQlgwh4NrwrSyISKLAJHhl3UfoKbm9/preview",
-    demo: "https://drive.google.com/file/d/1aWEQlgwh4NrwrSyISKLAJHhl3UfoKbm9/view?usp=sharing",
-    live: null,
-    badge: "Multi-Agent Architecture",
+    tags: ["LangGraph", "Python", "Groq", "Gemini", "Neo4j", "Postgres", "Next.js"],
+    github: "https://github.com/krishk2/Veritas.AI",
+    live: "https://veritas-ai-lovat.vercel.app/",
+    badge: "Multi-Agent Fact Check",
   },
   {
     id: "voicelab",
     year: "2026",
     title: "VoiceLab: TTS & ASR",
-    subtitle: "Neural Speech Synthesis & Zero-Shot Voice Cloning",
+    subtitle: "Neural Speech Synthesis & Voice Cloning",
     summary:
-      "Production-ready neural speech synthesis and zero-shot voice cloning platform featuring real-time audio visualization, dual GPU acceleration, and Docker deployment.",
+      "Speech synthesis and zero-shot voice cloning platform with real-time waveform visualization and GPU inference backends.",
     description:
-      "Production-ready neural speech synthesis and zero-shot voice cloning platform featuring real-time audio visualization, dual-backend GPU acceleration via Google Colab & Hugging Face, and a production Docker deployment with MongoDB persistence and JWT authentication.",
+      "Speech synthesis and zero-shot voice cloning platform with real-time audio visualization, GPU inference via Google Colab and Hugging Face backends, and a Docker deployment with MongoDB persistence and JWT authentication.",
     extendedDescription:
-      "VoiceLab is a high-performance neural speech synthesis and zero-shot voice cloning platform engineered for rapid experimentation and production serving. Features real-time WebAudio waveform visualization, dual-backend GPU acceleration via Google Colab & Hugging Face Inference endpoints, and a containerized Docker deployment backed by MongoDB for user preset persistence and JWT-based session security.",
+      "VoiceLab is a text-to-speech, speech recognition and zero-shot voice cloning platform built for quick experimentation. It features real-time WebAudio waveform visualization, GPU inference through Google Colab and Hugging Face backends, and a Docker deployment backed by MongoDB for presets and JWT-based sessions.",
     highlights: [
-      "Zero-shot neural voice cloning from under 5 seconds of sample audio",
-      "Real-time FFT audio visualizer with sub-second synthesis streaming",
-      "Dual-backend GPU acceleration bridging Colab & Hugging Face",
-      "Dockerized microservices architecture with MongoDB persistence",
+      "Zero-shot voice cloning from a short reference clip",
+      "Real-time waveform visualization in the browser",
+      "GPU inference through Google Colab and Hugging Face backends",
+      "Docker deployment with MongoDB persistence and JWT auth",
     ],
-    tags: ["Neural TTS", "Voice Cloning", "Hugging Face", "Docker", "MongoDB", "Audio AI"],
+    tags: ["Neural TTS", "ASR", "Voice Cloning", "Hugging Face", "Docker", "MongoDB"],
     github: "https://github.com/krishk2/VoiceLab--TTS-and-ASR",
-    demo: "https://voice-lab-gqcl.onrender.com",
     live: "https://voice-lab-gqcl.onrender.com",
-    badge: "Neural Speech Engine",
+    badge: "Speech AI",
   },
   {
     id: "quantusight",
     year: "2026",
     title: "QuantuSight",
-    subtitle: "IBM Quantum Observability & Visual Circuit Composer",
+    subtitle: "IBM Quantum Observability & Circuit Composer",
     summary:
-      "IBM Quantum observability dashboard and visual circuit composer featuring predictive ML for queue times and error-rate simulation.",
+      "IBM Quantum job-tracking dashboard and visual circuit composer, with ML estimates for queue times and error rates. Winner, Amaravati Quantum Valley Hackathon.",
     description:
-      "Comprehensive observability and management dashboard for IBM Quantum workflows (built for the Amaravati Quantum Valley Hackathon). Features real-time job execution tracking, predictive ML models for queue-time and error rate estimation, an interactive circuit composer, and local circuit simulation.",
+      "Observability dashboard for IBM Quantum workflows, built for the Amaravati Quantum Valley Hackathon (Winner). Tracks job execution, estimates queue times and error rates with ML models, and includes a visual circuit composer with local simulation.",
     extendedDescription:
-      "QuantuSight is an end-to-end quantum computing management and telemetry dashboard developed for the Amaravati Quantum Valley Hackathon (awarded Winner). It bridges the gap between quantum research and operational observability by tracking live job execution across IBM Quantum QPUs, utilizing predictive ML models to forecast queue waiting times and device error rates, and offering a visual quantum circuit composer with local statevector simulation.",
+      "QuantuSight is a monitoring dashboard for IBM Quantum jobs, built for the Amaravati Quantum Valley Hackathon, where it won. It tracks job execution across IBM Quantum backends, uses ML models to estimate queue waiting times and device error rates, and offers a visual circuit composer with local statevector simulation.",
     highlights: [
-      "Live IBM Quantum QPU telemetry and execution queue monitoring",
-      "Predictive ML models for calibration error and queue-time estimation",
-      "Visual quantum circuit composer with interactive statevector simulator",
-      "Awarded Winner at the Amaravati Quantum Valley Hackathon",
+      "Live IBM Quantum job and queue monitoring",
+      "ML estimates for queue time and device error rates",
+      "Visual circuit composer with local statevector simulation",
+      "Winner, Amaravati Quantum Valley Hackathon (₹50,000 prize)",
     ],
     achievementImages: [
       {
         src: quantumValleyImg,
         label: "Winners Stage & Trophy",
-        caption: "Amaravati Quantum Valley Hackathon 2025 — Grand Finale Winners on stage with Trophy & ₹50,000 Cheque",
+        caption: "Amaravati Quantum Valley Hackathon — Grand Finale winners on stage with trophy and ₹50,000 cheque",
       },
     ],
-    tags: ["IBM Quantum", "Qiskit", "Jupyter", "Machine Learning", "Quantum Computing"],
+    tags: ["IBM Quantum", "Qiskit", "Machine Learning", "Dashboards"],
     github: "https://github.com/krishk2/quantusight",
-    demo: "https://quantu-sight-accelerated.onrender.com",
     live: "https://quantu-sight-accelerated.onrender.com",
-    badge: "Amaravati Hackathon Winner",
+    badge: "Hackathon Winner",
   },
   {
     id: "email-classifier",
     year: "2026",
     title: "Enterprise Email Classifier",
-    subtitle: "Automated IT Support Email Triage",
+    subtitle: "IT Support Email Triage · Infosys Springboard",
     summary:
-      "Production NLP classification pipeline categorizing enterprise IT support requests with 94% accuracy and sub-50ms CPU inference using fine-tuned DistilBERT.",
+      "Sorts IT support emails into 4 categories and 3 priority levels. 0.90 accuracy and 0.90 weighted F1 on 1,092 held-out emails, ~6ms per email on CPU.",
     description:
-      "Production NLP classification pipeline for enterprise corporate IT support inboxes. Automatically categorizes incoming service requests, complaints, and spam with 94% accuracy and 0.93 weighted F1-score, delivering sub-50ms CPU inference using a fine-tuned DistilBERT model deployed on Streamlit.",
+      "Email triage pipeline built during the Infosys Springboard internship. TF-IDF and logistic regression models over the subject and body are ensembled by averaging their probabilities, with rule-based priority overrides. Deployed on Streamlit.",
     extendedDescription:
-      "Developed during AI Internship at Infosys Springboard, this enterprise-grade NLP pipeline triages incoming corporate IT support email streams. Leveraging a fine-tuned DistilBERT model trained on multi-class support inboxes, the service categorizes service inquiries, network complaints, and spam with 94% accuracy and a 0.93 weighted F1-score, delivering sub-50ms CPU inference latency deployed on Streamlit.",
+      "Built during the Infosys Springboard AI internship, this pipeline triages IT support emails into four categories (request, complaint, feedback, spam) and three priority levels. Separate TF-IDF and logistic regression models for the subject and the body are ensembled by averaging their probabilities, and rule-based overrides adjust priority. On 1,092 held-out emails the category model reaches 0.90 accuracy and 0.90 weighted F1, and a full category-plus-priority prediction takes about 6ms on CPU. Deployed on Streamlit with an interactive test bench.",
     highlights: [
-      "94% classification accuracy & 0.93 weighted F1-score on enterprise data",
-      "Fine-tuned DistilBERT model achieving sub-50ms CPU inference latency",
-      "Automated ticket priority tagging and intelligent department routing",
-      "Production deployment on Streamlit Cloud with live interactive testbench",
+      "4 categories and 3 priority levels from subject and body",
+      "TF-IDF + logistic regression ensemble with rule-based priority overrides",
+      "0.90 accuracy and 0.90 weighted F1 on 1,092 held-out emails",
+      "~6ms per email on CPU; live Streamlit test bench",
     ],
-    tags: ["DistilBERT", "PyTorch", "NLP", "Streamlit", "Hugging Face", "Scikit-Learn"],
+    tags: ["Scikit-learn", "TF-IDF", "NLP", "Streamlit"],
     github: "https://github.com/krishk2/Enterprise-email-classifier",
-    demo: null,
     live: "https://enterprise-email-classifier.streamlit.app/",
-    badge: "Enterprise NLP",
+    badge: "NLP",
   },
   {
-    id: "veritas",
+    id: "meeting-prep",
     year: "2026",
-    title: "Veritas.AI",
-    subtitle: "Multi-Agent Fact-Checking System",
+    title: "Meeting Prep Agent",
+    subtitle: "Team project · Hindsight Hackathon",
     summary:
-      "5-agent LLM framework for AI authenticity, multi-source evidence retrieval, claim extraction, and explainable credibility reporting.",
+      "Sales assistant agent that writes pre-meeting briefs, extracts action items after calls, and drafts follow-up emails. Built with a team for the Hindsight Hackathon.",
     description:
-      "5-agent LLM framework for AI authenticity — performs claim extraction, evidence retrieval, credibility assessment, reasoning, and report generation integrating 10+ information sources.",
+      "Team project for the Hindsight Hackathon. Writes pre-meeting briefs from past interactions, extracts sentiment and action items after calls with a Groq-hosted LLM, drafts follow-up emails in Gmail, and adapts to the rep's preferences through Hindsight's memory.",
     extendedDescription:
-      "Veritas.AI is a decentralized multi-agent verification system designed to combat misinformation and evaluate the authenticity of digital claims. Operating through a 5-agent CrewAI pipeline, the system extracts claims from unstructured text, crawls and queries 10+ authoritative sources, conducts credibility cross-referencing, performs adversarial counter-argument verification, and generates a structured truthfulness report with cited evidence.",
+      "A sales assistant agent built as a team for the Hindsight Hackathon. Before a scheduled call it pulls the rep's calendar and past correspondence into a short brief. After the call it extracts sentiment and action items with a Groq-hosted LLM and drafts a follow-up email in Gmail, using Hindsight's memory to adapt to how the rep writes.",
     highlights: [
-      "5-agent CrewAI orchestration: Extractor, Researcher, Verifier, Critic, Reporter",
-      "Multi-source evidence aggregation querying 10+ real-time knowledge bases",
-      "Adversarial verification testing claims against known disinformation patterns",
-      "Comprehensive authenticity score with full citation lineage",
+      "Pre-call briefs from calendar and past correspondence",
+      "Post-call action items and sentiment with a Groq-hosted LLM",
+      "Follow-up drafts in Gmail that adapt via Hindsight memory",
+      "Team project for the Hindsight Hackathon",
     ],
-    tags: ["CrewAI", "LLM", "Multi-Agent", "Python"],
-    github: "https://github.com/krishk2/Veritas.AI",
-    demo: null,
+    tags: ["FastAPI", "React", "Groq", "Gmail API", "Google Calendar"],
+    github: "https://github.com/Pasalavijay799/meeting-prep-agent",
+    video: "https://drive.google.com/file/d/1sXt4R2UMOnmO0yUck7cl9stCuMtTe2Mk/preview",
+    demo: "https://drive.google.com/file/d/1sXt4R2UMOnmO0yUck7cl9stCuMtTe2Mk/view?usp=drive_link",
     live: null,
-    badge: "Multi-Agent Fact Check",
+    badge: "Hackathon",
   },
 ];
 
 export const accomplishments = [
   {
     title: "1st Place — Convolve 4.0 Pan-IIT Hackathon",
-    detail: "Multi-Agent Systems Track · 8,000+ teams · Team Twilight (Masthishq)",
+    detail: "Multi-Agent Systems Track · 8,000+ participants · Team Twilight (Masthishq)",
     year: "2026",
     video: "https://drive.google.com/file/d/1mq36FTSPY35Hbm681oE8DaL3NUPv87A6/preview",
     folder: "https://drive.google.com/drive/u/4/folders/1MO1aNhguOguY9YpZB4rRInw50-J_40JM",
@@ -283,8 +290,8 @@ export const accomplishments = [
       {
         src: quantumValleyImg,
         label: "Winners Stage & Trophy",
-        caption: "Amaravati Quantum Valley Hackathon 2025 — Grand Finale Winners on stage with Trophy, Medals & ₹50,000 Cheque (IBM Quantum)",
-        alt: "Amaravati Quantum Valley Hackathon 2025 Grand Finale Winners",
+        caption: "Amaravati Quantum Valley Hackathon — Grand Finale winners on stage with trophy, medals and ₹50,000 cheque (IBM Quantum)",
+        alt: "Amaravati Quantum Valley Hackathon Grand Finale winners",
       },
     ],
   },
@@ -296,8 +303,8 @@ export const accomplishments = [
       {
         src: paytmImg,
         label: "Hackathon Deep Work",
-        caption: "Paytm Build for India Hackathon — Finalist team in deep work session building voice-enabled financial navigator at hackathon venue",
-        alt: "Paytm Build for India Hackathon Finalist Team Working",
+        caption: "Paytm Build for India Hackathon — finalist team building a voice-enabled feature navigator at the venue",
+        alt: "Paytm Build for India Hackathon finalist team working",
       },
     ],
   },
@@ -322,41 +329,24 @@ export const certifications = [
   },
   {
     title: "Deep Learning",
-    issuer: "Infosys",
+    issuer: "Infosys Springboard",
     image: certInfosys,
     link: "https://drive.google.com/file/d/1fRuK5r6Fa9ZaxrqHmZzZtPD_YNf9FPUa/view",
     tag: "Deep Learning",
     year: "2026",
   },
   {
-    title: "Intro to Machine Learning",
-    issuer: "Kaggle",
-    image: certKaggle,
-    link: "https://www.kaggle.com/learn/certification/koushikpadigala/intro-to-machine-learning",
-    tag: "Machine Learning",
-    year: "2025",
-  },
-  {
-    title: "Data Analysis with Python",
-    issuer: "FreeCodeCamp",
-    image: certFreeCodeCamp,
-    link: "https://freecodecamp.org/certification/fcc4d5b9671-b2f0-4d83-8069-d218fcc26463/data-analysis-with-python-v7",
-    tag: "Python & Analytics",
-    year: "2025",
-  },
-  {
-    title: "Java OOP",
-    issuer: "edX",
-    image: certEdx,
-    link: "https://courses.edx.org/certificates/1c23caa5ca2d48949183475ac66837f6",
-    tag: "Object-Oriented Programming",
-    year: "2025",
+    title: "Computer Vision",
+    issuer: "NPTEL",
+    link: "https://drive.google.com/file/d/1oqJnK2IbEaIsWKnU6uZQURp-4I8NFApv/view?usp=sharing",
+    tag: "Computer Vision",
+    year: "2026",
   },
 ];
 
 export const skills = {
-  Languages: ["Java", "Python", "C", "JavaScript", "SQL"],
-  "AI & LLM": ["Multi-Agent Systems", "CrewAI", "Claude Code", "Pandas", "NumPy", "Scikit-learn", "OpenCV"],
-  "Web & Backend": ["React.js", "TypeScript", "FastAPI", "Flask", "Node.js", "Express.js", "REST APIs"],
-  "Databases & Tools": ["MySQL", "MongoDB", "Qdrant", "PowerBI", "Git", "Docker"],
+  Languages: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "C"],
+  "Agentic & LLM Systems": ["LangGraph", "CrewAI", "Multi-Agent Orchestration", "Hybrid RAG", "Prompt-Injection Guardrails", "Red-Team Evals", "Claude Code"],
+  "ML, Speech & Vision": ["PyTorch", "Hugging Face", "Siamese Models", "ONNX", "Scikit-learn", "OpenCV"],
+  "Backend, Data & Infra": ["FastAPI", "Node.js", "WebSockets", "PostgreSQL (pgvector)", "Redis", "Qdrant", "Neo4j", "MongoDB", "Docker", "GitHub Actions"],
 };

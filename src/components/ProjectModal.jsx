@@ -227,7 +227,7 @@ export default function ProjectModal({ project, onClose }) {
                         rel="noopener noreferrer"
                         className={styles.secondaryCodeBtn}
                       >
-                        GitHub Repository ↗
+                        {currentProject.sourceLabel || 'GitHub Repository'} ↗
                       </a>
                     )}
                   </div>
@@ -236,7 +236,7 @@ export default function ProjectModal({ project, onClose }) {
             ) : (
               <div className={styles.repoBanner}>
                 <div className={styles.repoInner}>
-                  <span className={styles.repoTag}>MULTI-AGENT REPOSITORY</span>
+                  <span className={styles.repoTag}>SOURCE REPOSITORY</span>
                   <h4 className={styles.liveTitle}>{currentProject.title}</h4>
                   <p className={styles.liveSubtitle}>{currentProject.subtitle}</p>
                   <p className={styles.liveDescription}>{currentProject.summary || currentProject.description}</p>
@@ -247,7 +247,7 @@ export default function ProjectModal({ project, onClose }) {
                       rel="noopener noreferrer"
                       className={styles.primaryLaunchBtn}
                     >
-                      View Source Code on GitHub ↗
+                      View Source Code ↗
                     </a>
                   )}
                 </div>
@@ -357,7 +357,7 @@ export default function ProjectModal({ project, onClose }) {
                   rel="noopener noreferrer"
                   className={styles.actionBtnSecondary}
                 >
-                  View GitHub Repo ↗
+                  {currentProject.sourceLabel ? `View ${currentProject.sourceLabel}` : 'View GitHub Repo'} ↗
                 </a>
               )}
               {driveUrl && hasVideo && (

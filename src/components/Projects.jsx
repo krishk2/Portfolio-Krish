@@ -169,7 +169,7 @@ function ProjectItem({ project, index, onOpenProject }) {
         ) : (
           <div className={styles.repoBox}>
             <div className={styles.liveContent}>
-              <span className={styles.liveTag}>MULTI-AGENT REPOSITORY</span>
+              <span className={styles.liveTag}>SOURCE REPOSITORY</span>
               <h4 className={styles.liveBoxTitle}>{project.title}</h4>
               <p className={styles.liveBoxSubtitle}>{project.subtitle}</p>
               <div className={styles.liveBoxActions}>
@@ -215,7 +215,7 @@ function ProjectItem({ project, index, onOpenProject }) {
             rel="noopener noreferrer"
             className={styles.linkAction}
           >
-            Source Code ↗
+            {project.sourceLabel || 'Source Code'} ↗
           </a>
         )}
         {project.driveFolder && (
@@ -243,6 +243,56 @@ function ProjectItem({ project, index, onOpenProject }) {
   );
 }
 
+function MoreProjectCard({ project, index, onOpenProject }) {
+  const ref = useAnimeOnView(
+    (el) =>
+      animate(el, {
+        opacity: [0, 1],
+        translateY: [24, 0],
+        duration: 600,
+        delay: (index % 2) * 90,
+        ease: 'out(4)',
+      }),
+    { threshold: 0.05 }
+  );
+
+  return (
+    <article ref={ref} className={styles.moreCard} style={{ opacity: 0 }}>
+      <div className={styles.moreTop}>
+        <h4 className={styles.moreTitle}>
+          <button type="button" onClick={() => onOpenProject(project)} title={`View ${project.title} details`}>
+            {project.title}
+          </button>
+        </h4>
+        {project.badge && <span className={styles.badge}>{project.badge}</span>}
+      </div>
+      <p className={styles.moreSummary}>{project.summary}</p>
+      <div className={styles.moreTags}>
+        {project.tags.slice(0, 4).map((tag) => (
+          <span key={tag} className={styles.pillTag}>
+            {tag}
+          </span>
+        ))}
+      </div>
+      <div className={styles.moreLinks}>
+        <button type="button" className={styles.linkAction} onClick={() => onOpenProject(project)}>
+          How it works →
+        </button>
+        {project.live && (
+          <a href={project.live} target="_blank" rel="noopener noreferrer" className={styles.linkAction}>
+            Live App ↗
+          </a>
+        )}
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.linkAction}>
+            {project.sourceLabel || 'Source'} ↗
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects({ onOpenProject }) {
   const titleRef = useAnimeOnView((el) =>
     animate(el, { opacity: [0, 1], translateY: [20, 0], duration: 600, ease: 'out(4)' })
@@ -250,6 +300,13 @@ export default function Projects({ onOpenProject }) {
   const headingRef = useAnimeOnView((el) =>
     animate(el, { opacity: [0, 1], translateY: [25, 0], duration: 700, ease: 'out(4)' })
   );
+
+  const openProject = (p) => {
+    if (onOpenProject) onOpenProject(p);
+    else window.dispatchEvent(new CustomEvent('open-project', { detail: p }));
+  };
+  const featured = projects.filter((p) => p.featured);
+  const more = projects.filter((p) => !p.featured);
 
   return (
     <section id="projects">
@@ -264,18 +321,21 @@ export default function Projects({ onOpenProject }) {
         </div>
 
         <div className={styles.projectsList}>
-          {projects.map((project, i) => (
-            <ProjectItem
-              key={project.title}
-              project={project}
-              index={i}
-              onOpenProject={(p) => {
-                if (onOpenProject) onOpenProject(p);
-                else window.dispatchEvent(new CustomEvent('open-project', { detail: p }));
-              }}
-            />
+          {featured.map((project, i) => (
+            <ProjectItem key={project.id} project={project} index={i} onOpenProject={openProject} />
           ))}
         </div>
+
+        {more.length > 0 && (
+          <>
+            <p className={styles.moreHeading}>More projects</p>
+            <div className={styles.moreGrid}>
+              {more.map((project, i) => (
+                <MoreProjectCard key={project.id} project={project} index={i} onOpenProject={openProject} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
