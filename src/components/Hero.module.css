@@ -73,12 +73,41 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 400;
-  color: #888;
-  max-width: 440px;
+  color: #a3a39e;
+  max-width: 460px;
   line-height: 1.6;
-  margin-bottom: 28px;
+  margin-bottom: 14px;
   border-left: 1px solid #333;
   padding-left: 16px;
+}
+
+.pitch {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #d6d6d0;
+  max-width: 470px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  background: rgba(0, 229, 255, 0.07);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  padding: 5px 10px;
+  margin-bottom: 26px;
+}
+
+.proofIcon {
+  font-size: 9px;
 }
 
 .ctas {
@@ -114,14 +143,14 @@
   display: inline-flex;
   align-items: center;
   background: transparent;
-  color: #888;
+  color: #b5b5b0;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 12px 24px;
-  border: 1px solid #222;
+  border: 1px solid #333;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.25s ease;

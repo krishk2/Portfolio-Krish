@@ -1,0 +1,66 @@
+/* src/components/guide/Robot.module.css */
+.robot {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.35));
+}
+
+.svg g {
+  transform-box: view-box;
+}
+
+/* eyes move one pixel at a time and blink */
+.eyes {
+  transform: translate(calc(var(--ex, 0) * 1px), calc(var(--ey, 0) * 1px));
+  transition: transform 90ms steps(2, end);
+  filter: drop-shadow(0 0 0.6px #00e5ff);
+  animation: ledBlink 4.6s infinite;
+}
+
+@keyframes ledBlink {
+  0%, 93%, 100% { opacity: 1; }
+  95% { opacity: 0.1; }
+}
+
+.bulb {
+  animation: bulb 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes bulb {
+  from { fill: #fbbf24; }
+  to { fill: #7a5a12; }
+}
+
+/* right arm pivots at its shoulder (x 16, y 13 in the viewBox) */
+.armR {
+  transform-origin: 16px 13px;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.waving .armR {
+  animation: wave 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  from { transform: rotate(-150deg); }
+  to { transform: rotate(-115deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes,
+  .bulb,
+  .waving .armR {
+    animation: none;
+  }
+
+  .waving .armR {
+    transform: rotate(-135deg);
+  }
+}

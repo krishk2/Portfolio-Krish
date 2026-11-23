@@ -1,0 +1,95 @@
+/* src/components/guide/AgentBot.module.css */
+.bot {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.float {
+  position: absolute;
+  inset: 0;
+}
+
+.inOrb .float {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6%); }
+}
+
+/* glass sphere */
+.shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 58%, rgba(0, 229, 255, 0.3), rgba(124, 92, 255, 0.34) 58%, rgba(10, 13, 22, 0.94) 100%);
+  border: 1.5px solid rgba(0, 229, 255, 0.65);
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.4), inset 0 0 18px rgba(0, 229, 255, 0.3);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 350ms ease, transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* highlight drawn over the robot so it reads as glass */
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 24%);
+  opacity: 0;
+  transition: opacity 400ms ease 200ms;
+  pointer-events: none;
+}
+
+/* orbit ring around the sphere */
+.ring {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 229, 255, 0.55);
+  opacity: 0;
+  transform: rotateX(72deg) scale(0.4);
+  transition: opacity 400ms ease 250ms;
+}
+
+.inOrb .ring {
+  opacity: 1;
+  animation: ringSpin 6s linear infinite;
+}
+
+@keyframes ringSpin {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+.robotWrap {
+  position: absolute;
+  inset: 0;
+  transition: transform 650ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.inOrb .shell {
+  opacity: 1;
+  transform: none;
+}
+
+.inOrb .glare {
+  opacity: 1;
+}
+
+.inOrb .robotWrap {
+  transform: translateY(6%) scale(0.66);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inOrb .float,
+  .inOrb .ring {
+    animation: none;
+  }
+
+  .inOrb .ring {
+    transform: rotateX(72deg);
+  }
+}

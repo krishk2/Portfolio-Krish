@@ -11,6 +11,7 @@ import Accomplishments from './components/Accomplishments';
 import Contact from './components/Contact';
 import StartupAnimation from './components/StartupAnimation';
 import ProjectModal from './components/ProjectModal';
+import DockGuide from './components/guide/DockGuide';
 
 export default function App() {
   const [showStartup, setShowStartup] = useState(true);
@@ -45,6 +46,8 @@ export default function App() {
         <Accomplishments />
         <Contact />
       </main>
+
+      {!showStartup && <DockGuide />}
 
       {selectedProject && (
         <ProjectModal

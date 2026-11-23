@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { animate, createTimeline } from 'animejs';
 import { personal } from '../data/content';
-import AsciiArt from './AsciiArt';
+import HeroAgent from './guide/HeroAgent';
 import styles from './Hero.module.css';
 
 export default function Hero({ isReady = true }) {
@@ -112,27 +112,42 @@ export default function Hero({ isReady = true }) {
 
             <h1 className={styles.name}>
               <span className={styles.nameLine} ref={line1Ref}>Krishna</span>
-              <br />
-              <span className={styles.nameLine} ref={line2Ref}>Koushik</span>
-              <span ref={cursorRef} className={styles.cursor}>_</span>
+              <span className={styles.nameLine} ref={line2Ref}>
+                Koushik<span ref={cursorRef} className={styles.cursor}>_</span>
+              </span>
             </h1>
 
-            <p className={styles.tagline} ref={taglineRef}>
-              {personal.tagline}
-            </p>
+            <div ref={taglineRef}>
+              <p className={styles.tagline}>{personal.tagline}</p>
+              <p className={styles.pitch}>{personal.pitch}</p>
+              <p className={styles.proof}>
+                <span className={styles.proofIcon} aria-hidden="true">◆</span>
+                {personal.proof}
+              </p>
+            </div>
 
             <div className={styles.ctas} ref={ctasRef}>
-              <a href={personal.github} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
-                View GitHub
+              <a href={personal.resume} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
+                Resume ↗
               </a>
-              <a href={`mailto:${personal.email}`} className={styles.btnSecondary}>
+              <a href={personal.github} target="_blank" rel="noopener noreferrer" className={styles.btnSecondary}>
+                GitHub
+              </a>
+              <a
+                href="#contact"
+                className={styles.btnSecondary}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
                 Get in Touch
               </a>
             </div>
           </div>
 
-          {/* ── Right: ASCII portrait ── */}
-          <AsciiArt isReady={isReady} />
+          {/* ── Right: 2.5D agent version of Krish ── */}
+          <HeroAgent isReady={isReady} />
         </div>
       </div>
 

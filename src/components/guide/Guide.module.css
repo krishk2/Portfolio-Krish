@@ -1,0 +1,632 @@
+/* src/components/guide/Guide.module.css */
+
+/* ═════════════ Hero scene ═════════════ */
+.heroAgent {
+  position: relative;
+  flex: 0 1 440px;
+  width: min(440px, 100%);
+  aspect-ratio: 1 / 1.06;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 700ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ready {
+  opacity: 1;
+  transform: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx, 0) * 12deg)) rotateX(calc(var(--my, 0) * -8deg));
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heroAvatar {
+  position: absolute;
+  left: 14%;
+  right: 6%;
+  bottom: 0;
+  transform: translateZ(0);
+  /* soften where the shirt is cut off */
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+
+/* ── 3D orbit of agents ── */
+.orbit {
+  --tilt: 74deg;
+  position: absolute;
+  left: 55%;
+  top: 70%;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotateX(var(--tilt));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.orbitSpin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbitRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 40px rgba(124, 92, 255, 0.18), inset 0 0 40px rgba(0, 229, 255, 0.12);
+}
+
+.nodeSlot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--a));
+}
+
+.node {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--c);
+  background: rgba(8, 10, 18, 0.88);
+  border: 1px solid var(--c);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+  /* keep each label facing the viewer while the ring spins */
+  animation: faceCamera 18s linear infinite;
+}
+
+.nodeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+
+@keyframes orbitSpin {
+  to { transform: rotateZ(360deg); }
+}
+
+@keyframes faceCamera {
+  from { transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateZ(0deg) rotateX(calc(-1 * var(--tilt))); }
+  to { transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateZ(-360deg) rotateX(calc(-1 * var(--tilt))); }
+}
+
+/* ═════════════ Intro choreography ═════════════ */
+.p_robot,
+.p_push {
+  cursor: pointer;
+}
+
+/* Krish: hidden -> springs up from bottom-right -> settled */
+.krishHidden {
+  opacity: 0;
+  transform: translateY(80%);
+  clip-path: inset(0 0 100% 0);
+}
+
+.krishPop {
+  animation: krishPop 820ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* rises out of the stage floor (clip-path hides whatever is still below it),
+   head-bumps the robot at ~28%, overshoots, settles */
+@keyframes krishPop {
+  0% { opacity: 1; transform: translateY(80%); clip-path: inset(0 0 80% 0); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  28% { transform: translateY(46%); clip-path: inset(0 0 46% 0); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  55% { transform: translateY(-6%) scale(1.03, 1.05); clip-path: inset(0 0 0 0); }
+  75% { transform: translateY(2%) scale(1.01, 0.98); }
+  100% { opacity: 1; transform: translateZ(0); clip-path: inset(0 0 0 0); }
+}
+
+/* agent orbit spins up once Krish has landed (fade the leaves, not the 3D parent) */
+.orbitRing,
+.node {
+  transition: opacity 600ms ease;
+}
+
+.orbitOff .orbitRing,
+.orbitOff .node {
+  opacity: 0;
+}
+
+/* teleport beam */
+.beam {
+  position: absolute;
+  left: 34%;
+  width: 32%;
+  top: -8%;
+  bottom: 18%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.28) 30%, rgba(220, 252, 255, 0.55) 50%, rgba(0, 229, 255, 0.28) 70%, transparent);
+  filter: blur(2px);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.beamOn {
+  animation: beamDrop 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes beamDrop {
+  0% { transform: scaleY(0) scaleX(0.3); opacity: 1; }
+  35% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  100% { transform: scaleY(1) scaleX(0.05); opacity: 0; }
+}
+
+/* the assistant's slot: centre stage as a robot, top-left as the guide sphere */
+.botSlot {
+  position: absolute;
+  z-index: 4;
+  transition:
+    left 820ms cubic-bezier(0.2, 0.9, 0.3, 1.18),
+    top 820ms cubic-bezier(0.2, 0.9, 0.3, 1.18),
+    width 820ms cubic-bezier(0.2, 0.9, 0.3, 1.18),
+    opacity 300ms ease;
+}
+
+.botCenter {
+  left: 28%;
+  top: 20%;
+  width: 44%;
+}
+
+.botOrb {
+  left: -6%;
+  top: 0;
+  width: 18%;
+}
+
+.p_hidden .botSlot {
+  opacity: 0;
+}
+
+/* robot materialises top-down inside the beam */
+.p_robot .botInner {
+  animation: materialize 700ms steps(12, end) both 150ms;
+}
+
+@keyframes materialize {
+  from { clip-path: inset(0 0 100% 0); filter: brightness(2.2) saturate(0.3); }
+  to { clip-path: inset(0 0 0 0); filter: none; }
+}
+
+/* knocked by Krish: squash and spin as it flies off */
+.hit {
+  animation: hit 520ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes hit {
+  0% { transform: none; }
+  20% { transform: scale(0.78, 1.18) rotate(-14deg); }
+  55% { transform: scale(1.08, 0.94) rotate(-200deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+/* pixel sparks at the point of impact */
+.sparks {
+  position: absolute;
+  left: 40%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sparks > span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  animation: spark 620ms cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+
+@keyframes spark {
+  from { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* "Hi! I'm Krish's Assistant" above the robot (scoped so .bubble's position: relative can't win) */
+.heroAgent .greetBubble {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 230px;
+  margin-left: -115px;
+  z-index: 6;
+}
+
+.greetBubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: rgba(10, 13, 22, 0.94);
+  border-right: 1px solid rgba(0, 229, 255, 0.3);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+  transform: rotate(45deg);
+}
+
+/* ═════════════ Speech bubble ═════════════ */
+.bubble {
+  position: relative;
+  background: rgba(10, 13, 22, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 14px;
+  padding: 11px 14px 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(124, 92, 255, 0.08), 0 0 30px rgba(0, 229, 255, 0.08);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #e6edf5;
+  animation: bubbleIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+.toolRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.toolIcon {
+  color: #fbbf24;
+  display: inline-block;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.toolCall {
+  color: #c4b5fd;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolStatus {
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.close {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #7d8597;
+  font-size: 12px;
+  padding: 2px 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close:hover {
+  color: #e6edf5;
+}
+
+.text {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #00e5ff;
+  animation: caretBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  to { visibility: hidden; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+  animation: bubbleIn 260ms ease;
+}
+
+.btnPrimary,
+.btn {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #00e5ff, #7c9bff);
+  color: #04121a;
+  border: 1px solid transparent;
+}
+
+.btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btnPrimary:hover,
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  color: #fff;
+}
+
+/* hero bubble sits to the upper-left of the avatar, tail pointing at him */
+.heroBubble {
+  position: absolute;
+  top: 21%;
+  left: -64px;
+  width: 238px;
+  z-index: 5;
+}
+
+.heroBubble::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(10, 13, 22, 0.94);
+  border-left: 1px solid rgba(0, 229, 255, 0.3);
+  border-top: 1px solid rgba(0, 229, 255, 0.3);
+  transform: rotate(45deg);
+}
+
+/* ═════════════ Docked guide ═════════════ */
+.dock {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 300ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dockIn {
+  opacity: 1;
+  transform: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+.dockBubble {
+  width: min(320px, calc(100vw - 150px));
+  margin-bottom: 14px;
+}
+
+.dockAvatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.45), rgba(124, 92, 255, 0.35) 55%, #0a0d16 80%);
+  border: 1.5px solid rgba(0, 229, 255, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 229, 255, 0.25);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.dockAvatar:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 229, 255, 0.4);
+}
+
+/* the guide sphere sits in the dock button as-is */
+.dockOrb {
+  background: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.dockOrb:hover {
+  box-shadow: none;
+}
+
+.statusDot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 2px #0a0d16, 0 0 8px #34d399;
+}
+
+/* hidden: shrink to a small pill that brings the guide back */
+.dockHidden .dockAvatar {
+  width: auto;
+  height: 32px;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: rgba(10, 13, 22, 0.9);
+  opacity: 0.75;
+}
+
+.dockPill {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #00e5ff;
+  text-transform: uppercase;
+}
+
+/* ═════════════ Tablet / mobile ═════════════ */
+@media (max-width: 900px) {
+  .heroAgent {
+    flex: none;
+    width: min(340px, 86vw);
+    margin: 8px auto 0;
+    align-self: center;
+  }
+
+  /* on small screens the bubble flows below the avatar instead of covering it */
+  .heroAgent {
+    aspect-ratio: auto;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1 / 1.06;
+  }
+
+  .heroBubble {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .heroBubble::after {
+    display: none;
+  }
+
+  .node {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+
+  .botOrb {
+    left: -2%;
+    top: 0;
+    width: 21%;
+  }
+
+  .greetBubble {
+    width: 210px;
+    margin-left: -105px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dock {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .dockBubble {
+    width: calc(100vw - 24px);
+    margin-bottom: 0;
+  }
+
+  .text {
+    font-size: 13px;
+  }
+
+  .dockAvatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .statusDot {
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitSpin,
+  .node,
+  .spin,
+  .caret,
+  .krishPop,
+  .beamOn,
+  .p_robot .botInner,
+  .hit,
+  .sparks > span {
+    animation: none;
+  }
+
+  .botSlot {
+    transition: none;
+  }
+
+  .node {
+    transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateX(calc(-1 * var(--tilt)));
+  }
+
+  .world,
+  .heroAgent,
+  .dock {
+    transition: none;
+  }
+}
