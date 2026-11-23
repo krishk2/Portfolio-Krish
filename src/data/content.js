@@ -12,6 +12,7 @@ import paytmImg from '../assets/achievements/paytm.jpg';
 import certHuggingFace from '../assets/certifications/huggingface_agents.png';
 import certOracle from '../assets/certifications/oracle_foundations.png';
 import certInfosys from '../assets/certifications/infosys_deep_learning.png';
+import certNptelCV from '../assets/certifications/nptel_computer_vision.png';
 
 export const personal = {
   name: "Krishna Koushik Padigala",
@@ -338,6 +339,7 @@ export const certifications = [
   {
     title: "Computer Vision",
     issuer: "NPTEL",
+    image: certNptelCV,
     link: "https://drive.google.com/file/d/1oqJnK2IbEaIsWKnU6uZQURp-4I8NFApv/view?usp=sharing",
     tag: "Computer Vision",
     year: "2026",

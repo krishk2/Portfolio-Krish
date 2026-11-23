@@ -29,3 +29,6 @@ data/contacts.json
 !src/assets/**
 !public/
 !public/**
+
+.env
+.env.local
