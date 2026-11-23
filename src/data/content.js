@@ -12,6 +12,7 @@ import paytmImg from '../assets/achievements/paytm.jpg';
 import certHuggingFace from '../assets/certifications/huggingface_agents.png';
 import certOracle from '../assets/certifications/oracle_foundations.png';
 import certInfosys from '../assets/certifications/infosys_deep_learning.png';
+import certCourseraAlgo from '../assets/certifications/coursera_algorithmic_toolbox.jpg';
 import certNptelCV from '../assets/certifications/nptel_computer_vision.png';
 
 export const personal = {
@@ -342,6 +343,14 @@ export const certifications = [
     image: certNptelCV,
     link: "https://drive.google.com/file/d/1oqJnK2IbEaIsWKnU6uZQURp-4I8NFApv/view?usp=sharing",
     tag: "Computer Vision",
+    year: "2026",
+  },
+  {
+    title: "Algorithmic Toolbox",
+    issuer: "UC San Diego · Coursera",
+    image: certCourseraAlgo,
+    link: "https://coursera.org/share/8b707eb2f14751233b775187a87b923c",
+    tag: "Algorithms",
     year: "2026",
   },
 ];
