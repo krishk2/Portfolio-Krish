@@ -317,9 +317,9 @@ export const accomplishments = [
     ],
   },
   {
-    // Year not confirmed yet, so the year column is left empty.
     title: "Top 20 — Cisco thingQbator (Cohort 8)",
     detail: "SeeQuence smart glasses for the visually impaired · ₹15,000 grant",
+    year: "2026",
   },
   {
     title: "Finalist among 4,000+ participants — Paytm Build for India",
