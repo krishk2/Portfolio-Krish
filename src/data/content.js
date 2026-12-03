@@ -14,6 +14,18 @@ import certOracle from '../assets/certifications/oracle_foundations.png';
 import certInfosys from '../assets/certifications/infosys_deep_learning.png';
 import certCourseraAlgo from '../assets/certifications/coursera_algorithmic_toolbox.jpg';
 import certNptelCV from '../assets/certifications/nptel_computer_vision.png';
+import certEdx from '../assets/certifications/edx_java_oop.png';
+
+// Project thumbnails: video posters (first frame of the Drive demo), screenshots of the live
+// deployments, or a rendered architecture card where there is no visual demo (CallMate, and the
+// email classifier, whose live app opens on a login form).
+import thumbMasthishq from '../assets/projects/masthishq.webp';
+import thumbCallmate from '../assets/projects/callmate.webp';
+import thumbVeritas from '../assets/projects/veritas.webp';
+import thumbVoicelab from '../assets/projects/voicelab.webp';
+import thumbQuantusight from '../assets/projects/quantusight.webp';
+import thumbEmailClassifier from '../assets/projects/email_classifier.webp';
+import thumbMeetingPrep from '../assets/projects/meeting_prep.webp';
 
 export const personal = {
   name: "Krishna Koushik Padigala",
@@ -76,6 +88,7 @@ export const experience = [
 export const projects = [
   {
     id: "masthishq",
+    thumbnail: thumbMasthishq,
     featured: true,
     year: "2026",
     title: "Masthishq",
@@ -116,6 +129,7 @@ export const projects = [
   },
   {
     id: "callmate",
+    thumbnail: thumbCallmate,
     featured: true,
     year: "2026",
     title: "CallMate",
@@ -139,6 +153,7 @@ export const projects = [
   },
   {
     id: "veritas",
+    thumbnail: thumbVeritas,
     featured: true,
     year: "2026",
     title: "Veritas.AI",
@@ -162,6 +177,7 @@ export const projects = [
   },
   {
     id: "voicelab",
+    thumbnail: thumbVoicelab,
     year: "2026",
     title: "VoiceLab: TTS & ASR",
     subtitle: "Neural Speech Synthesis & Voice Cloning",
@@ -184,6 +200,7 @@ export const projects = [
   },
   {
     id: "quantusight",
+    thumbnail: thumbQuantusight,
     year: "2026",
     title: "QuantuSight",
     subtitle: "IBM Quantum Observability & Circuit Composer",
@@ -213,6 +230,7 @@ export const projects = [
   },
   {
     id: "email-classifier",
+    thumbnail: thumbEmailClassifier,
     year: "2026",
     title: "Enterprise Email Classifier",
     subtitle: "IT Support Email Triage · Infosys Springboard",
@@ -235,6 +253,7 @@ export const projects = [
   },
   {
     id: "meeting-prep",
+    thumbnail: thumbMeetingPrep,
     year: "2026",
     title: "Meeting Prep Agent",
     subtitle: "Team project · Hindsight Hackathon",
@@ -261,8 +280,8 @@ export const projects = [
 
 export const accomplishments = [
   {
-    title: "1st Place — Convolve 4.0 Pan-IIT Hackathon",
-    detail: "Multi-Agent Systems Track · 8,000+ participants · Team Twilight (Masthishq)",
+    title: "1st of 8,000+ participants — Convolve 4.0 Pan-IIT Hackathon",
+    detail: "Multi-Agent Systems Track · ₹1,00,000 prize · Team Twilight (Masthishq)",
     year: "2026",
     video: "https://drive.google.com/file/d/1mq36FTSPY35Hbm681oE8DaL3NUPv87A6/preview",
     folder: "https://drive.google.com/drive/u/4/folders/1MO1aNhguOguY9YpZB4rRInw50-J_40JM",
@@ -283,8 +302,8 @@ export const accomplishments = [
     ],
   },
   {
-    title: "Winner — Amaravati Quantum Valley Hackathon",
-    detail: "Built live job-tracking dashboard for IBM Quantum (QuantuSight) · ₹50,000 Prize",
+    title: "1st Place — Amaravati Quantum Valley Hackathon",
+    detail: "Job-tracking dashboard for IBM Quantum (QuantuSight) · ₹50,000 prize",
     year: "2026",
     link: "https://quantu-sight-accelerated.onrender.com",
     projectTitle: "QuantuSight",
@@ -298,8 +317,13 @@ export const accomplishments = [
     ],
   },
   {
-    title: "Finalist — Paytm Build for India Hackathon",
-    detail: "Voice-enabled feature navigator · 4,000+ participants nationwide",
+    // Year not confirmed yet, so the year column is left empty.
+    title: "Top 20 — Cisco thingQbator (Cohort 8)",
+    detail: "SeeQuence smart glasses for the visually impaired · ₹15,000 grant",
+  },
+  {
+    title: "Finalist among 4,000+ participants — Paytm Build for India",
+    detail: "Built a voice-enabled feature navigator",
     year: "2026",
     images: [
       {
@@ -309,6 +333,10 @@ export const accomplishments = [
         alt: "Paytm Build for India Hackathon finalist team working",
       },
     ],
+  },  {
+    title: "Siemens Professional Education Scholar",
+    detail: "1 of 300 selected nationwide from 7,000+ applicants · 4-year Mechatronics training",
+    year: "2023",
   },
 ];
 
@@ -352,6 +380,14 @@ export const certifications = [
     link: "https://coursera.org/share/8b707eb2f14751233b775187a87b923c",
     tag: "Algorithms",
     year: "2026",
+  },
+  {
+    title: "Java Programming: Object-Oriented Design",
+    issuer: "Codio · edX (Verified)",
+    image: certEdx,
+    link: "https://courses.edx.org/certificates/1c23caa5ca2d48949183475ac66837f6",
+    tag: "Object-Oriented Design",
+    year: "2024",
   },
 ];
 

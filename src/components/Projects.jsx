@@ -3,6 +3,7 @@ import { useRef, useCallback, useState } from 'react';
 import { animate } from 'animejs';
 import { projects } from '../data/content';
 import { useAnimeOnView } from '../hooks/useAnimeOnView';
+import GitHubActivity from './GitHubActivity';
 import styles from './Projects.module.css';
 
 function ProjectItem({ project, index, onOpenProject }) {
@@ -127,6 +128,15 @@ function ProjectItem({ project, index, onOpenProject }) {
                   }
                 }}
               >
+                {project.thumbnail && (
+                  <img
+                    src={project.thumbnail}
+                    alt=""
+                    className={styles.posterImg}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 <div className={styles.posterOverlay}>
                   <div className={styles.playButtonWrap}>
                     <div className={styles.playIconCircle}>
@@ -140,6 +150,40 @@ function ProjectItem({ project, index, onOpenProject }) {
                 </div>
               </div>
             )}
+          </div>
+        ) : project.thumbnail ? (
+          <div className={styles.thumbBox}>
+            <img
+              src={project.thumbnail}
+              alt={`${project.title} preview`}
+              className={styles.thumbImg}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className={styles.thumbOverlay}>
+              <span className={styles.liveTag}>
+                {project.live ? '● LIVE DEPLOYMENT' : 'SOURCE REPOSITORY'}
+              </span>
+              <div className={styles.thumbActions}>
+                {(project.live || project.github) && (
+                  <a
+                    href={project.live || project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.primaryLiveBtn}
+                  >
+                    {project.live ? 'Open Live App ↗' : 'View Source Code ↗'}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className={styles.secondaryWorksBtn}
+                  onClick={() => onOpenProject(project)}
+                >
+                  How it works →
+                </button>
+              </div>
+            </div>
           </div>
         ) : project.live ? (
           <div className={styles.liveBox}>
@@ -258,6 +302,17 @@ function MoreProjectCard({ project, index, onOpenProject }) {
 
   return (
     <article ref={ref} className={styles.moreCard} style={{ opacity: 0 }}>
+      {project.thumbnail && (
+        <button
+          type="button"
+          className={styles.moreThumb}
+          onClick={() => onOpenProject(project)}
+          aria-label={`Open ${project.title} details`}
+        >
+          <img src={project.thumbnail} alt="" loading="lazy" decoding="async" />
+          {project.video && <span className={styles.moreThumbBadge}>▶ Demo video</span>}
+        </button>
+      )}
       <div className={styles.moreTop}>
         <h4 className={styles.moreTitle}>
           <button type="button" onClick={() => onOpenProject(project)} title={`View ${project.title} details`}>
@@ -336,6 +391,9 @@ export default function Projects({ onOpenProject }) {
             </div>
           </>
         )}
+
+        <p className={styles.moreHeading}>GitHub activity</p>
+        <GitHubActivity />
       </div>
     </section>
   );

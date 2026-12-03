@@ -33,7 +33,7 @@ export const SECTIONS = {
   },
   accomplishments: {
     tool: 'fetch("awards")',
-    text: 'Two hackathon wins, including Convolve 4.0, plus a Paytm Build for India finals spot.',
+    text: 'Wins at Convolve 4.0 (1st of 8,000+) and Amaravati Quantum Valley, a Cisco thingQbator grant, Paytm finals, and a Siemens scholarship (1 of 300).',
   },
   contact: {
     tool: 'route("contact")',

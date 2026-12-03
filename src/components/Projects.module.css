@@ -307,6 +307,9 @@
 }
 
 .posterOverlay {
+  position: relative; /* sits above .posterImg */
+  padding: 48px 72px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -669,5 +672,143 @@
   }
   .moreHeading {
     margin-top: 40px;
+  }
+}
+
+/* ── Thumbnails ── */
+/* Video poster: the demo's first frame, dimmed so the play button stays readable. */
+.posterImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.42;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.videoPoster:hover .posterImg {
+  opacity: 0.58;
+  transform: scale(1.02);
+}
+
+/* Live / repo projects: screenshot with the actions on a bottom gradient. */
+.thumbBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.thumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.thumbBox:hover .thumbImg {
+  transform: scale(1.03);
+}
+
+.thumbOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 16px 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.thumbOverlay .liveTag {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.thumbActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.thumbActions .secondaryWorksBtn {
+  background: rgba(0, 0, 0, 0.6);
+  color: #cfcfca;
+}
+
+/* More-projects cards: full-bleed thumbnail on top of the card. */
+.moreThumb {
+  position: relative;
+  display: block;
+  width: calc(100% + 40px);
+  margin: -20px -20px 4px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid #1f1f1f;
+  border-radius: 7px 7px 0 0;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+}
+
+.moreThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.moreCard:hover .moreThumb img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.moreThumbBadge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #F4F4F0;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  padding: 3px 8px;
+}
+
+@media (max-width: 768px) {
+  .thumbOverlay {
+    padding: 36px 12px 12px;
+  }
+  .thumbOverlay .primaryLiveBtn,
+  .thumbOverlay .secondaryWorksBtn {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  .moreThumb {
+    width: calc(100% + 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterImg,
+  .thumbImg,
+  .moreThumb img {
+    transition: none;
+    transform: none !important;
   }
 }
